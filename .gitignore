@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+/comfy/
+/models/
+/dl/
+/out/
+/inputs/

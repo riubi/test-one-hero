@@ -1,0 +1,568 @@
+{
+ "last_node_id": 13,
+ "last_link_id": 11,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "CheckpointLoaderSimple",
+   "pos": [
+    0,
+    0
+   ],
+   "size": [
+    315,
+    98
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      5
+     ],
+     "slot_index": 0
+    },
+    {
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [
+      1,
+      2
+     ],
+     "slot_index": 1
+    },
+    {
+     "name": "VAE",
+     "type": "VAE",
+     "links": [
+      4,
+      10
+     ],
+     "slot_index": 2
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CheckpointLoaderSimple"
+   },
+   "widgets_values": [
+    "DreamShaper_8_pruned.safetensors"
+   ]
+  },
+  {
+   "id": 4,
+   "type": "LoadImage",
+   "pos": [
+    0,
+    300
+   ],
+   "size": [
+    315,
+    314
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      3
+     ],
+     "slot_index": 0
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": [],
+     "slot_index": 1
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "widgets_values": [
+    "sketch_tower.png",
+    "image"
+   ],
+   "title": "Init image"
+  },
+  {
+   "id": 2,
+   "type": "CLIPTextEncode",
+   "pos": [
+    460,
+    0
+   ],
+   "size": [
+    400,
+    180
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 1
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      6
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    "watercolor and ink storybook illustration, inside an abandoned lighthouse tower, a huge spiral staircase going up into darkness, a small woman in a yellow raincoat with a blue lantern standing at the bottom, warm dusk light from narrow windows, dust in the air, soft muted colors, loose brush strokes, visible paper texture"
+   ],
+   "title": "Positive"
+  },
+  {
+   "id": 3,
+   "type": "CLIPTextEncode",
+   "pos": [
+    460,
+    240
+   ],
+   "size": [
+    400,
+    180
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 2
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      7
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    "photo, photorealistic, 3d render, cgi, blurry, lowres, jpeg artifacts, deformed, bad anatomy, bad hands, extra fingers, extra limbs, text, watermark, signature, frame, border, nsfw, blue scarf, red coat, sweater"
+   ],
+   "title": "Negative"
+  },
+  {
+   "id": 5,
+   "type": "VAEEncode",
+   "pos": [
+    460,
+    300
+   ],
+   "size": [
+    210,
+    46
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "pixels",
+     "type": "IMAGE",
+     "link": 3
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 4
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      8
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEEncode"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 6,
+   "type": "KSampler",
+   "pos": [
+    1380,
+    0
+   ],
+   "size": [
+    315,
+    262
+   ],
+   "flags": {},
+   "order": 5,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 5
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 6
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 7
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 8
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      9
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    7,
+    "fixed",
+    28,
+    6.5,
+    "dpmpp_2m",
+    "karras",
+    0.65
+   ]
+  },
+  {
+   "id": 7,
+   "type": "VAEDecode",
+   "pos": [
+    1380,
+    330
+   ],
+   "size": [
+    210,
+    46
+   ],
+   "flags": {},
+   "order": 6,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 9
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 10
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      11
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 8,
+   "type": "SaveImage",
+   "pos": [
+    1840,
+    0
+   ],
+   "size": [
+    420,
+    460
+   ],
+   "flags": {},
+   "order": 7,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 11
+    }
+   ],
+   "outputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "links": [],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "03_img2img/denoise_0.65"
+   ]
+  },
+  {
+   "id": 9,
+   "type": "Note",
+   "pos": [
+    0,
+    -300
+   ],
+   "size": [
+    420,
+    270
+   ],
+   "flags": {},
+   "order": 8,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "properties": {},
+   "widgets_values": [
+    "Load Checkpoint\nГрузит DreamShaper 8 (дообученный SD 1.5). Внутри три модели латентной диффузии:\n- UNet - сеть eps_theta(x_t, t, c), предсказывает шум в латенте\n- CLIP ViT-L/14 (текстовая часть) превращает промпт в условие c\n- VAE переводит картинку 512x768 в латент 64x96x4 и обратно (в 8 раз по стороне)\nСама диффузия идёт в латенте, поэтому SD 1.5 влезает в 16 ГБ."
+   ],
+   "color": "#432",
+   "bgcolor": "#653"
+  },
+  {
+   "id": 10,
+   "type": "Note",
+   "pos": [
+    460,
+    -300
+   ],
+   "size": [
+    420,
+    270
+   ],
+   "flags": {},
+   "order": 9,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "properties": {},
+   "widgets_values": [
+    "CLIP Text Encode (+ и -)\nПромпт режется на 77 токенов, текстовый энкодер CLIP выдаёт матрицу 77x768. Она попадает в UNet через cross-attention на каждом шаге.\nПозитивный и негативный промпты нужны для classifier-free guidance: негативный стоит на месте 'пустого' условия."
+   ],
+   "color": "#432",
+   "bgcolor": "#653"
+  },
+  {
+   "id": 11,
+   "type": "Note",
+   "pos": [
+    920,
+    -300
+   ],
+   "size": [
+    420,
+    270
+   ],
+   "flags": {},
+   "order": 10,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "properties": {},
+   "widgets_values": [
+    "img2img (VAE Encode + denoise)\nНабросок кодируется в латент, KSampler зашумляет его до уровня denoise и дальше идёт обратно. На 0.3 выходит почти копия наброска, на 0.95 от наброска остаётся только общее пятно цвета. Рабочее окно у меня 0.6-0.7 (кадр в башне - 0.68)."
+   ],
+   "color": "#432",
+   "bgcolor": "#653"
+  },
+  {
+   "id": 12,
+   "type": "Note",
+   "pos": [
+    1380,
+    -300
+   ],
+   "size": [
+    420,
+    270
+   ],
+   "flags": {},
+   "order": 11,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "properties": {},
+   "widgets_values": [
+    "KSampler - обратный процесс диффузии\nИдёт от шума к картинке за steps шагов. На каждом шаге UNet считается дважды, с промптом и с негативом, и CFG их смешивает: eps = eps_neg + cfg * (eps_pos - eps_neg).\nsampler - численный решатель ОДУ/СДУ обратного процесса (euler, dpmpp_2m...), scheduler - расстановка уровней шума sigma по шагам (у karras они гуще у малых sigma).\nПри denoise < 1 старт идёт с зашумлённой входной картинки вместо чистого шума (SDEdit).\nФинал: dpmpp_2m + karras, 28 шагов, cfg 6.5."
+   ],
+   "color": "#432",
+   "bgcolor": "#653"
+  },
+  {
+   "id": 13,
+   "type": "Note",
+   "pos": [
+    1840,
+    -300
+   ],
+   "size": [
+    420,
+    270
+   ],
+   "flags": {},
+   "order": 12,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "properties": {},
+   "widgets_values": [
+    "VAE Decode\nДекодер VAE переводит готовый латент z_0 обратно в пиксели. Мелкие детали (глаза, пальцы) теряются как раз тут и в сжатии 8x, поэтому потом правлю их inpainting'ом."
+   ],
+   "color": "#432",
+   "bgcolor": "#653"
+  }
+ ],
+ "links": [
+  [
+   1,
+   1,
+   1,
+   2,
+   0,
+   "CLIP"
+  ],
+  [
+   2,
+   1,
+   1,
+   3,
+   0,
+   "CLIP"
+  ],
+  [
+   3,
+   4,
+   0,
+   5,
+   0,
+   "IMAGE"
+  ],
+  [
+   4,
+   1,
+   2,
+   5,
+   1,
+   "VAE"
+  ],
+  [
+   5,
+   1,
+   0,
+   6,
+   0,
+   "MODEL"
+  ],
+  [
+   6,
+   2,
+   0,
+   6,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   7,
+   3,
+   0,
+   6,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   8,
+   5,
+   0,
+   6,
+   3,
+   "LATENT"
+  ],
+  [
+   9,
+   6,
+   0,
+   7,
+   0,
+   "LATENT"
+  ],
+  [
+   10,
+   1,
+   2,
+   7,
+   1,
+   "VAE"
+  ],
+  [
+   11,
+   7,
+   0,
+   8,
+   0,
+   "IMAGE"
+  ]
+ ],
+ "groups": [],
+ "config": {},
+ "extra": {
+  "ds": {
+   "scale": 0.75,
+   "offset": [
+    60,
+    360
+   ]
+  }
+ },
+ "version": 0.4
+}
