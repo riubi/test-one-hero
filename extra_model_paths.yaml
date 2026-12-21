@@ -1,0 +1,8 @@
+# запуск: python comfy/main.py --extra-model-paths-config extra_model_paths.yaml (base_path считается от папки этого файла)
+one_hero:
+    base_path: models/
+    checkpoints: checkpoints/
+    controlnet: controlnet/
+    clip_vision: clip_vision/
+    upscale_models: upscale_models/
+    ipadapter: ipadapter/

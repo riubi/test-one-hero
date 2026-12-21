@@ -1,0 +1,926 @@
+{
+ "last_node_id": 21,
+ "last_link_id": 17,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "CheckpointLoaderSimple",
+   "pos": [
+    0,
+    0
+   ],
+   "size": [
+    315,
+    98
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      3
+     ],
+     "slot_index": 0
+    },
+    {
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [
+      1,
+      2
+     ],
+     "slot_index": 1
+    },
+    {
+     "name": "VAE",
+     "type": "VAE",
+     "links": [
+      16
+     ],
+     "slot_index": 2
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CheckpointLoaderSimple"
+   },
+   "widgets_values": [
+    "DreamShaper_8_pruned.safetensors"
+   ]
+  },
+  {
+   "id": 4,
+   "type": "CLIPVisionLoader",
+   "pos": [
+    0,
+    300
+   ],
+   "size": [
+    315,
+    86
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "CLIP_VISION",
+     "type": "CLIP_VISION",
+     "links": [
+      6
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPVisionLoader"
+   },
+   "widgets_values": [
+    "CLIP-ViT-H-14-laion2B-s32B-b79K.safetensors"
+   ]
+  },
+  {
+   "id": 5,
+   "type": "IPAdapterModelLoader",
+   "pos": [
+    0,
+    420
+   ],
+   "size": [
+    315,
+    86
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "IPADAPTER",
+     "type": "IPADAPTER",
+     "links": [
+      4
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "IPAdapterModelLoader"
+   },
+   "widgets_values": [
+    "ip-adapter-plus_sd15.safetensors"
+   ]
+  },
+  {
+   "id": 6,
+   "type": "LoadImage",
+   "pos": [
+    0,
+    540
+   ],
+   "size": [
+    315,
+    314
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      5
+     ],
+     "slot_index": 0
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": [],
+     "slot_index": 1
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "widgets_values": [
+    "hero_ref.png",
+    "image"
+   ],
+   "title": "Hero reference"
+  },
+  {
+   "id": 8,
+   "type": "ControlNetLoader",
+   "pos": [
+    0,
+    900
+   ],
+   "size": [
+    315,
+    86
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "CONTROL_NET",
+     "type": "CONTROL_NET",
+     "links": [
+      9
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ControlNetLoader"
+   },
+   "widgets_values": [
+    "control_v11p_sd15_openpose_fp16.safetensors"
+   ]
+  },
+  {
+   "id": 9,
+   "type": "LoadImage",
+   "pos": [
+    0,
+    1020
+   ],
+   "size": [
+    315,
+    314
+   ],
+   "flags": {},
+   "order": 5,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      10
+     ],
+     "slot_index": 0
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": [],
+     "slot_index": 1
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "widgets_values": [
+    "pose_leap.png",
+    "image"
+   ],
+   "title": "Pose sketch"
+  },
+  {
+   "id": 11,
+   "type": "EmptyLatentImage",
+   "pos": [
+    460,
+    820
+   ],
+   "size": [
+    315,
+    106
+   ],
+   "flags": {},
+   "order": 6,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      14
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "EmptyLatentImage"
+   },
+   "widgets_values": [
+    768,
+    512,
+    1
+   ]
+  },
+  {
+   "id": 2,
+   "type": "CLIPTextEncode",
+   "pos": [
+    460,
+    0
+   ],
+   "size": [
+    400,
+    180
+   ],
+   "flags": {},
+   "order": 7,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 1
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      7
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    "watercolor and ink storybook illustration, young woman with a short black bob haircut and straight bangs, wearing a long (mustard yellow raincoat:1.1) with brass buttons and a (red scarf:1.1), holding a small brass lantern with a blue flame, leaping between wet black rocks on the shore, dark stormy night, moonlight through clouds, huge waves, rain, the blue lantern lights her face, soft muted colors, loose brush strokes, visible paper texture"
+   ],
+   "title": "Positive"
+  },
+  {
+   "id": 3,
+   "type": "CLIPTextEncode",
+   "pos": [
+    460,
+    240
+   ],
+   "size": [
+    400,
+    180
+   ],
+   "flags": {},
+   "order": 8,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 2
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      8
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    "photo, photorealistic, 3d render, cgi, blurry, lowres, jpeg artifacts, deformed, bad anatomy, bad hands, extra fingers, extra limbs, text, watermark, signature, frame, border, nsfw, blue scarf, red coat, sweater"
+   ],
+   "title": "Negative"
+  },
+  {
+   "id": 7,
+   "type": "IPAdapterAdvanced",
+   "pos": [
+    460,
+    520
+   ],
+   "size": [
+    315,
+    372
+   ],
+   "flags": {},
+   "order": 9,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 3
+    },
+    {
+     "name": "ipadapter",
+     "type": "IPADAPTER",
+     "link": 4
+    },
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 5
+    },
+    {
+     "name": "image_negative",
+     "type": "IMAGE",
+     "link": null
+    },
+    {
+     "name": "attn_mask",
+     "type": "MASK",
+     "link": null
+    },
+    {
+     "name": "clip_vision",
+     "type": "CLIP_VISION",
+     "link": 6
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      11
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "IPAdapterAdvanced"
+   },
+   "widgets_values": [
+    0.7,
+    "linear",
+    "concat",
+    0.3,
+    1.0,
+    "V only"
+   ]
+  },
+  {
+   "id": 10,
+   "type": "ControlNetApplyAdvanced",
+   "pos": [
+    920,
+    240
+   ],
+   "size": [
+    315,
+    268
+   ],
+   "flags": {},
+   "order": 10,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 7
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 8
+    },
+    {
+     "name": "control_net",
+     "type": "CONTROL_NET",
+     "link": 9
+    },
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 10
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "links": [
+      12
+     ],
+     "slot_index": 0
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "links": [
+      13
+     ],
+     "slot_index": 1
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ControlNetApplyAdvanced"
+   },
+   "widgets_values": [
+    0.85,
+    0.0,
+    0.8
+   ]
+  },
+  {
+   "id": 12,
+   "type": "KSampler",
+   "pos": [
+    1380,
+    0
+   ],
+   "size": [
+    315,
+    262
+   ],
+   "flags": {},
+   "order": 11,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 11
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 12
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 13
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 14
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      15
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    25,
+    "fixed",
+    28,
+    6.5,
+    "dpmpp_2m",
+    "karras",
+    1.0
+   ]
+  },
+  {
+   "id": 13,
+   "type": "VAEDecode",
+   "pos": [
+    1380,
+    330
+   ],
+   "size": [
+    210,
+    46
+   ],
+   "flags": {},
+   "order": 12,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 15
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 16
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      17
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 14,
+   "type": "SaveImage",
+   "pos": [
+    1840,
+    0
+   ],
+   "size": [
+    420,
+    460
+   ],
+   "flags": {},
+   "order": 13,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 17
+    }
+   ],
+   "outputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "links": [],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "08_candidates/action_25"
+   ]
+  },
+  {
+   "id": 15,
+   "type": "Note",
+   "pos": [
+    0,
+    -300
+   ],
+   "size": [
+    420,
+    270
+   ],
+   "flags": {},
+   "order": 14,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "properties": {},
+   "widgets_values": [
+    "Load Checkpoint\nГрузит DreamShaper 8 (дообученный SD 1.5). Внутри три модели латентной диффузии:\n- UNet - сеть eps_theta(x_t, t, c), предсказывает шум в латенте\n- CLIP ViT-L/14 (текстовая часть) превращает промпт в условие c\n- VAE переводит картинку 512x768 в латент 64x96x4 и обратно (в 8 раз по стороне)\nСама диффузия идёт в латенте, поэтому SD 1.5 влезает в 16 ГБ."
+   ],
+   "color": "#432",
+   "bgcolor": "#653"
+  },
+  {
+   "id": 16,
+   "type": "Note",
+   "pos": [
+    460,
+    -300
+   ],
+   "size": [
+    420,
+    270
+   ],
+   "flags": {},
+   "order": 15,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "properties": {},
+   "widgets_values": [
+    "CLIP Text Encode (+ и -)\nПромпт режется на 77 токенов, текстовый энкодер CLIP выдаёт матрицу 77x768. Она попадает в UNet через cross-attention на каждом шаге.\nПозитивный и негативный промпты нужны для classifier-free guidance: негативный стоит на месте 'пустого' условия."
+   ],
+   "color": "#432",
+   "bgcolor": "#653"
+  },
+  {
+   "id": 17,
+   "type": "Note",
+   "pos": [
+    920,
+    -300
+   ],
+   "size": [
+    420,
+    270
+   ],
+   "flags": {},
+   "order": 16,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "properties": {},
+   "widgets_values": [
+    "IP-Adapter Plus\nРеференс героя идёт через CLIP Vision (ViT-H). Его признаки превращаются в 16 дополнительных токенов и попадают в отдельный cross-attention UNet рядом с текстом (decoupled cross-attention). Так модель видит, как выглядит герой. Вес 0.7 с 30% шагов (start_at 0.3): первые шаги строят композицию только по тексту, а адаптер подключается, когда дело доходит до лица, причёски и одежды. Если включить его с нуля, вес 0.7 копирует серый фон и позу референса, а 0.9 раздваивает героиню."
+   ],
+   "color": "#432",
+   "bgcolor": "#653"
+  },
+  {
+   "id": 18,
+   "type": "Note",
+   "pos": [
+    920,
+    -600
+   ],
+   "size": [
+    420,
+    270
+   ],
+   "flags": {},
+   "order": 17,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "properties": {},
+   "widgets_values": [
+    "ControlNet OpenPose\nКопия энкодера UNet, обученная на парах (скелет, картинка). Её выходы добавляются к skip-связям UNet. Поэтому поза задаётся жёстко, а стиль и детали остаются за промптом. Скелет нарисован скриптом (scripts/draw_pose.py), препроцессор не нужен. strength 0.85, end 0.8: в конце сеть отпускает детали."
+   ],
+   "color": "#432",
+   "bgcolor": "#653"
+  },
+  {
+   "id": 19,
+   "type": "Note",
+   "pos": [
+    460,
+    -600
+   ],
+   "size": [
+    420,
+    270
+   ],
+   "flags": {},
+   "order": 18,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "properties": {},
+   "widgets_values": [
+    "Empty Latent Image\nПустой латент размера W/8 x H/8 x 4 (768x512 -> 96x64). Шум x_T ~ N(0, I) в него кладёт KSampler по seed, то есть seed - стартовая точка обратного процесса. Размер латента и есть размер кадра."
+   ],
+   "color": "#432",
+   "bgcolor": "#653"
+  },
+  {
+   "id": 20,
+   "type": "Note",
+   "pos": [
+    1380,
+    -300
+   ],
+   "size": [
+    420,
+    270
+   ],
+   "flags": {},
+   "order": 19,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "properties": {},
+   "widgets_values": [
+    "KSampler - обратный процесс диффузии\nИдёт от шума к картинке за steps шагов. На каждом шаге UNet считается дважды, с промптом и с негативом, и CFG их смешивает: eps = eps_neg + cfg * (eps_pos - eps_neg).\nsampler - численный решатель ОДУ/СДУ обратного процесса (euler, dpmpp_2m...), scheduler - расстановка уровней шума sigma по шагам (у karras они гуще у малых sigma).\nПри denoise < 1 старт идёт с зашумлённой входной картинки вместо чистого шума (SDEdit).\nФинал: dpmpp_2m + karras, 28 шагов, cfg 6.5."
+   ],
+   "color": "#432",
+   "bgcolor": "#653"
+  },
+  {
+   "id": 21,
+   "type": "Note",
+   "pos": [
+    1840,
+    -300
+   ],
+   "size": [
+    420,
+    270
+   ],
+   "flags": {},
+   "order": 20,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "properties": {},
+   "widgets_values": [
+    "VAE Decode\nДекодер VAE переводит готовый латент z_0 обратно в пиксели. Мелкие детали (глаза, пальцы) теряются как раз тут и в сжатии 8x, поэтому потом правлю их inpainting'ом."
+   ],
+   "color": "#432",
+   "bgcolor": "#653"
+  }
+ ],
+ "links": [
+  [
+   1,
+   1,
+   1,
+   2,
+   0,
+   "CLIP"
+  ],
+  [
+   2,
+   1,
+   1,
+   3,
+   0,
+   "CLIP"
+  ],
+  [
+   3,
+   1,
+   0,
+   7,
+   0,
+   "MODEL"
+  ],
+  [
+   4,
+   5,
+   0,
+   7,
+   1,
+   "IPADAPTER"
+  ],
+  [
+   5,
+   6,
+   0,
+   7,
+   2,
+   "IMAGE"
+  ],
+  [
+   6,
+   4,
+   0,
+   7,
+   5,
+   "CLIP_VISION"
+  ],
+  [
+   7,
+   2,
+   0,
+   10,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   8,
+   3,
+   0,
+   10,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   9,
+   8,
+   0,
+   10,
+   2,
+   "CONTROL_NET"
+  ],
+  [
+   10,
+   9,
+   0,
+   10,
+   3,
+   "IMAGE"
+  ],
+  [
+   11,
+   7,
+   0,
+   12,
+   0,
+   "MODEL"
+  ],
+  [
+   12,
+   10,
+   0,
+   12,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   13,
+   10,
+   1,
+   12,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   14,
+   11,
+   0,
+   12,
+   3,
+   "LATENT"
+  ],
+  [
+   15,
+   12,
+   0,
+   13,
+   0,
+   "LATENT"
+  ],
+  [
+   16,
+   1,
+   2,
+   13,
+   1,
+   "VAE"
+  ],
+  [
+   17,
+   13,
+   0,
+   14,
+   0,
+   "IMAGE"
+  ]
+ ],
+ "groups": [],
+ "config": {},
+ "extra": {
+  "ds": {
+   "scale": 0.75,
+   "offset": [
+    60,
+    360
+   ]
+  }
+ },
+ "version": 0.4
+}
